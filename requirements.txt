@@ -1,0 +1,6 @@
+# Versions used for the recorded experiments (Python 3.12).
+# The torch CPU wheel may need: pip install --index-url https://download.pytorch.org/whl/cpu torch
+numpy==2.5.5
+torch==2.15.0+cpu
+transformers==5.27.0
+sentence-transformers==6.3.0
