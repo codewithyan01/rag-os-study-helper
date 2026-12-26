@@ -4,3 +4,4 @@ numpy==2.5.5
 torch==2.15.0+cpu
 transformers==5.27.0
 sentence-transformers==6.3.0
+peft==0.22.0

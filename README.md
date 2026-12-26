@@ -1,6 +1,6 @@
 # RAG-based OS Study Helper
 
-A retrieval-augmented generation (RAG) system built over 61 pages of Operating Systems Module 1 notes. The notes are split into 20 passages; a question is matched against the passages by embedding similarity, and the top passages are handed to a small language model, which answers from them. The project includes a full evaluation harness — 30 questions with known source passages — and a controlled series of generator experiments. Its main finding is diagnostic: retrieval was never the weak stage (Hit@5 83%); the generator was, and swapping it for a small instruction-tuned model raised grounded RAG answers from 3/30 to 17/30 on the same questions, rubric, and decoding settings.
+A retrieval-augmented generation (RAG) system built over 61 pages of Operating Systems Module 1 notes. The notes are split into 20 passages; a question is matched against the passages by embedding similarity, and the top passages are handed to a small language model, which answers from them. The project includes a full evaluation harness — 30 questions with known source passages — and a controlled series of generator experiments. Its findings are diagnostic and measured one variable at a time: swapping the generator (distilgpt2 → Qwen2.5-0.5B-Instruct) raised grounded answers 3/30 → 17/30; a later review found silent truncation in both the embedding and prompt stages, and re-chunking raised retrieval Hit@1 19/30 → 30/30 and grounded answers to 26/30; LoRA fine-tuning then taught refusal behaviour (held-out 0/4 → 4/4). Full v2/LoRA report: `LORA_RAG_V2_REPORT.md`.
 
 ## Architecture
 
@@ -96,7 +96,17 @@ An interactive question-answering loop over the Module 1 notes, built on the Run
 Two named limits:
 
 1. **Confident hallucination when retrieval misses.** When the gold passage is not in the top-2, the model invents a fluent answer from the wrong passages rather than saying the information is not there (the abstention clause did not fix this). The printed source ids are the defence: they let the user see when the sources are off-topic.
-2. **0.5B capacity.** Even with the correct passage in the prompt, the model can paraphrase past the one key term that matters — e.g. Q30, where it states starvation correctly but gives a solution that never names *aging*, the notes' answer.
+2. **0.5B capacity.** Even with the correct passage in the prompt, the model can paraphrase past the one key term that matters. (Q30's missing *aging* was originally blamed on this; v2 showed the term had been truncated out of the prompt — with the full chunk shown, the model names it.)
+
+## Update — RAG v2 re-chunking + LoRA adapter (Dec 2026)
+
+A code review found two silent truncations in v1: passages were cut to 1,500 characters in the generator prompt (19/20 passages exceed that; answers past the cut were never shown), and all-MiniLM-L6-v2's 256-token limit silently ignored passage tails during embedding. Retrieval had also been reported as Hit@5 (25/30) while generation used top-2 (Hit@2 21/30).
+
+**Re-chunking** (`rechunk.py`): 20 passages → 72 chunks of ~180 words with section headings and parent IDs. Retrieval (`evaluate_v2.py`, parent-level scoring): Hit@1 19→30/30, Hit@2 21→30/30, Hit@5 25→30/30. Generation with plain Qwen, top-2 full chunks, no truncation (`gen_eval_v2.py`, Run E): 26/30 grounded (13 fully / 13 partly / 4 failed), up from Run C's 17/30.
+
+**LoRA adapter** (`train_lora.py`): r=8, α=16, q/v projections, 540,672 trainable parameters (0.11% of the model), trained on 80 examples (64 answerable + 16 refusal) with 20 held out; the 30 evaluation questions were excluded from training. Held-out correct refusal rose 0/4 → 4/4; fully grounded held-out answers 7/16 → 11/16 with zero wrong. Adapter weights are not committed (binary); `train_lora.py` + `data/train.jsonl` reproduce them.
+
+**2×2 on the 30 evaluation questions:** plain+v1 17/30, adapter+v1 17/30 with hallucinations converted to refusals (Run F), plain+v2 26/30 (Run E), adapter+v2 25/30 with zero refusals and the cleanest answers (Run G). Chunking fixed groundedness; LoRA fixed refusal behaviour. Details, caveats and limitations: `LORA_RAG_V2_REPORT.md`.
 
 ## Tech stack
 
