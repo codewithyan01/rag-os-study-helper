@@ -41,12 +41,12 @@ TEST_IDS = [5, 10, 21, 24, 27, 1, 30]  # five misses, then two controls
 
 def main():
     with open("data/eval_data.json", "r", encoding="utf-8") as f:
-        eval_data = {q["question_id"]: q for q in json.load(f)}
+        eval_data = {str(q.get("question_id") or i+1): q for i, q in enumerate(json.load(f))}
 
     results = []
     for qid in TEST_IDS:
         item = eval_data[qid]
-        question = item["question"]
+        question = item.get("question") or item.get("q")
         top, scores = study_helper.retrieve(question)
         passages = [study_helper.texts[i][:1500] for i in top]
         user = (
@@ -63,13 +63,13 @@ def main():
 
         order = np.argsort(scores)[::-1]
         for rank, idx in enumerate(order, start=1):
-            if study_helper.ids[idx] == item["gold_chunk"]:
+            if study_helper.ids[idx] == (item.get("gold_chunk") or (item.get("gold") or [None])[0]):
                 gold_rank = rank
                 break
         record = {
             "question_id": qid,
             "question": question,
-            "gold_chunk": item["gold_chunk"],
+            "gold_chunk": (item.get("gold_chunk") or (item.get("gold") or [None])[0]),
             "gold_answer": item["gold_answer"],
             "gold_rank_overall": gold_rank,
             "retrieved": [

@@ -97,14 +97,14 @@ def rag_user_content(question):
 
 results = []
 for item in eval_data:
-    q = item["question"]
+    q = item.get("question") or item.get("q")
     rag_answer, rag_meta = generate(SYSTEM_MESSAGE, rag_user_content(q))
     base_answer, base_meta = generate(SYSTEM_MESSAGE, q)
     results.append(
         {
-            "question_id": item["question_id"],
+            "question_id": item.get("question_id"),
             "question": q,
-            "gold_chunk": item["gold_chunk"],
+            "gold_chunk": item.get("gold_chunk") or (item.get("gold") or [None])[0],
             "gold_answer": item["gold_answer"],
             "rag_answer": rag_answer,
             "baseline_answer": base_answer,
@@ -112,7 +112,7 @@ for item in eval_data:
             "baseline_meta": base_meta,
         }
     )
-    print(f"Q{item['question_id']} done", flush=True)
+    print("question done", flush=True)
 
 with open(OUTPUT, "w", encoding="utf-8") as f:
     json.dump(
