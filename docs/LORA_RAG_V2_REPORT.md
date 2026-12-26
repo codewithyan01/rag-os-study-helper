@@ -28,7 +28,7 @@ Relative comparisons between v1 runs remain valid (identical truncation in every
 ## Experiment 3: 2×2 on the 30 evaluation questions
 | Generator | v1 chunks | v2 chunks |
 |---|---|---|
-| Plain Qwen | 17/30 grounded (Run C) | 26/30 (Run E) |
+| Plain Qwen | 18/30 grounded at matched 150-token budget (17/30 at the original 60-token cap) (Run C) | 26/30 (Run E) |
 | Qwen + LoRA | 17/30, 7 refusals (Run F) | 25/30, 0 refusals (Run G) |
 
 - Run F (adapter + v1): grounded count unchanged, but hallucinations converted to honest refusals where truncation/retrieval hid the answer; answers shorter and cleaner. Behaviour transfers to two-passage prompts despite single-passage training.
@@ -50,3 +50,7 @@ Relative comparisons between v1 runs remain valid (identical truncation in every
 - Code: rechunk.py, evaluate_v2.py, gen_eval_v2.py, gen_eval_lora.py, gen_eval_v2_lora.py, train_lora.py, evaluate_heldout.py
 - Data: data/chunks_v2.json, data/train.jsonl, data/heldout.jsonl
 - Results: results/runE_v2_chunks.json, runF_lora_v1.json, runG_lora_v2.json, heldout_before.json, heldout_after.json
+
+## Token-budget control (Run C150, 26 Dec 2026)
+
+Run C originally used max_new_tokens=60 while Runs E/F/G used 150, confounding the v1→v2 comparison. Run C was re-run at 150 tokens with all else identical (plain Qwen, v1 retrieval, 1,500-char truncation): **5 fully / 13 partly / 12 failed = 18/30 grounded**, vs 17/30 at 60 tokens. The token budget accounts for +1; re-chunking accounts for the remaining +8 (18→26, Run E). Q30 still misses "aging" at 150 tokens, confirming truncation — not token budget — as the cause. Script: `src/gen_eval_c150.py`; results: `results/runC150_qwen.json`.
