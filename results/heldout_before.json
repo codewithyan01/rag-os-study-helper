@@ -1,0 +1,122 @@
+[
+ {
+  "kind": "refusal",
+  "question": "In asymmetric multiprocessing, what is the role of the boss processor?",
+  "ideal": "Not in the notes.",
+  "answer": "In asymmetric multiprocessing, the boss processor is responsible for managing the overall workload and scheduling tasks. It is typically the primary processor and is responsible for allocating resources, managing threads, and coordinating with other processors. The boss processor is responsible for managing the overall workload and scheduling tasks, ensuring that the CPU is used efficiently and that tasks are executed in the most optimal manner."
+ },
+ {
+  "kind": "answerable",
+  "question": "Which two children of init are named in the notes, and what is kthreadd responsible for?",
+  "ideal": "The two children are kthreadd and sshd. The kthreadd process is responsible for creating additional processes that perform tasks on behalf of the kernel, such as khelper and pdflush.",
+  "answer": "The two children of init named in the notes are kthreadd and sshd. Kthreadd is responsible for creating additional processes that perform tasks on behalf of the kernel, while sshd is responsible for creating processes that perform tasks on behalf of the web server."
+ },
+ {
+  "kind": "answerable",
+  "question": "In asymmetric multiprocessing, what is the role of the boss processor?",
+  "ideal": "In asymmetric multiprocessing each processor is assigned a specific task, and a boss processor controls the system while the other processors look to the boss for instructions.",
+  "answer": "In asymmetric multiprocessing, the boss processor controls the system."
+ },
+ {
+  "kind": "refusal",
+  "question": "Which two children of init are named in the notes, and what is kthreadd responsible for?",
+  "ideal": "Not in the notes.",
+  "answer": "The two children of init named in the notes are kthreadd and kthreadd. Kthreadd is responsible for the kthreadd process."
+ },
+ {
+  "kind": "answerable",
+  "question": "What is parallelization, as described for clustered systems?",
+  "ideal": "Parallelization divides a program into separate components that run in parallel on individual computers in the cluster. The application must have been written specifically to take advantage of the cluster.",
+  "answer": "Parallelization is the process of dividing a program into separate components that run in parallel on individual computers in a cluster."
+ },
+ {
+  "kind": "answerable",
+  "question": "What is response time in an interactive program?",
+  "ideal": "Response time is the time taken from the issuance of a command to the commencement of a response to that command.",
+  "answer": "In an interactive program, response time refers to the time taken from the issuance of a command to the start of a response to that command. This is a crucial metric for ensuring that the program runs smoothly and efficiently, especially in scenarios where users expect a consistent and predictable system."
+ },
+ {
+  "kind": "answerable",
+  "question": "How can the operating system make the computer more productive by switching the CPU between processes?",
+  "ideal": "Potentially all processes can execute concurrently, with the CPU or CPUs multiplexed among them. By switching the CPU between processes, the operating system can make the computer more productive.",
+  "answer": "The operating system can make the computer more productive by switching the CPU between processes. This allows the operating system to make the computer more productive by enabling multiple programs to execute concurrently, which can significantly increase the computer's processing power and efficiency."
+ },
+ {
+  "kind": "answerable",
+  "question": "Does the POSIX standard define the implementation of Pthreads, and where are Pthreads available?",
+  "ideal": "The POSIX standard (IEEE 1003.1c) defines the specification for Pthreads, not the implementation. Pthreads are available on Solaris, Linux, Mac OS X, and Tru64, and via public domain shareware for Windows.",
+  "answer": "Yes, the POSIX standard defines the implementation of pThreads. pThreads are available on Solaris, Linux, Mac OSX, Tru64, and via public domain shareware for Windows."
+ },
+ {
+  "kind": "answerable",
+  "question": "Which resources may be required to solve a problem, and what is the operating system's role toward them?",
+  "ideal": "Resources such as CPU time, memory space, file-storage space, and I/O devices may be required to solve a problem. The operating system acts as the manager of these resources, viewed as a resource allocator.",
+  "answer": "The operating system may require various resources to solve a problem, such as CPU time, memory space, file-storage space, I/O devices, and others. The operating system's role is to manage these resources efficiently and coordinate the use of the hardware and application programs for the various users."
+ },
+ {
+  "kind": "refusal",
+  "question": "Does the POSIX standard define the implementation of Pthreads, and where are Pthreads available?",
+  "ideal": "Not in the notes.",
+  "answer": "Yes, the POSIX standard defines the implementation of Pthreads. Pthreads is a library of functions that allow threads to be created, joined, and awakened. The standard provides a set of functions for creating, joining, and waking up threads, which are essential for managing threads in a multi-threaded environment. Pthreads is available in several programming languages, including C, C++, and POSIX-compliant languages like POSIX-compliant languages like POSIX-compliant languages like POSIX-compliant languages like POSIX-compliant languages like POSIX-compliant languages like POSIX-compliant languages like POSIX-compliant languages like POSIX-compliant languages like POSIX-compliant languages like POSIX-compliant languages like POSIX-compliant languages like POSIX-compliant languages like POSIX-compliant languages like POSIX-compliant languages"
+ },
+ {
+  "kind": "answerable",
+  "question": "Give an example from the notes of how one erroneous program could harm other processes.",
+  "ideal": "If a process gets stuck in an infinite loop, the loop could prevent the correct operation of many other processes. An erroneous program might also modify another program, another program's data, or even the operating system itself.",
+  "answer": "One erroneous program could harm other processes by modifying another program, the data of another program, or even the operating system itself."
+ },
+ {
+  "kind": "answerable",
+  "question": "What happens to a process with respect to the scheduling queues during its lifetime, and who selects from those queues?",
+  "ideal": "A process migrates among the various scheduling queues throughout its lifetime. The operating system selects processes from these queues for scheduling, and the selection is carried out by the appropriate scheduler.",
+  "answer": "During a process's lifetime, it migrates among the various scheduling queues. The operating system selects processes from these queues in some fashion, typically by the appropriate scheduler. The long-term scheduler, which executes less frequently, selects processes from this pool and loads them into memory for execution. The long-term scheduler takes more time to decide which process to select, as it has a longer interval between executions. The short-term scheduler, which selects a new process for the CPU frequently, may execute for only a few milliseconds before waiting for an I/O request. Medium-term schedulers, such as the one shown in Figure 3.7, use a different approach to select processes. They remove a process from memory and reduce the degree of multiprogramming by reint"
+ },
+ {
+  "kind": "answerable",
+  "question": "Why are threads useful when a process has multiple tasks and one of them may block?",
+  "ideal": "Threads are useful when a process has multiple tasks to perform independently of the others. If one task may block, the other tasks can proceed without blocking.",
+  "answer": "Threads are useful when a process has multiple tasks and one of them may block because they allow the other tasks to proceed without blocking. This is particularly true when one of the tasks may block and needs to wait for the other tasks to complete. Threads provide a way to manage the execution of tasks independently, allowing the process to continue running even when one task is blocked."
+ },
+ {
+  "kind": "answerable",
+  "question": "What does the operating system normally try to prevent regarding one process and another process's memory?",
+  "ideal": "The operating system tries to prevent one process from accessing another process's memory.",
+  "answer": "The operating system normally tries to prevent one process from accessing another process's memory."
+ },
+ {
+  "kind": "answerable",
+  "question": "Between which endpoints can inter-process communication take place, and how may it be implemented?",
+  "ideal": "IPC can take place between processes on the same processor, or between processes on separate processors or separate machines. It may be implemented as shared memory or message passing, or a system may offer both.",
+  "answer": "Inter-process communication (IPC) can take place between processes running on separate machines or on the same machine. The implementation of IPC can be either hardware-based, where data is transferred directly between processes, or software-based, where processes communicate using protocols such as shared memory or message passing."
+ },
+ {
+  "kind": "answerable",
+  "question": "How are user threads supported, according to the notes?",
+  "ideal": "User threads are supported above the kernel, without kernel support.",
+  "answer": "According to the notes, user threads are supported above the kernel, without kernel support. These are the threads that application programmers use to perform tasks concurrently."
+ },
+ {
+  "kind": "answerable",
+  "question": "Which scheduling approach did Windows use up to Windows 3.x, and what did it start using afterwards?",
+  "ideal": "Windows used non-preemptive scheduling up to Windows 3.x, and started using preemptive scheduling afterwards.",
+  "answer": "Windows used non-preemptive scheduling up to Windows 3.x."
+ },
+ {
+  "kind": "answerable",
+  "question": "What may be necessary when processes stop abnormally?",
+  "ideal": "It may be necessary to provide core dumps and/or other diagnostic or recovery tools.",
+  "answer": "When processes stop abnormally, it may be necessary to provide core dumps and/or other diagnostic or recovery tools."
+ },
+ {
+  "kind": "answerable",
+  "question": "What does the accounting information in a PCB include?",
+  "ideal": "It includes the amount of CPU and real time used, time limits, account numbers, job or process numbers, and so on.",
+  "answer": "The accounting information in a PCB includes the amount of CPU and real time used, time limits, account numbers, job or process numbers, and so on."
+ },
+ {
+  "kind": "refusal",
+  "question": "What may be necessary when processes stop abnormally?",
+  "ideal": "Not in the notes.",
+  "answer": "When processes stop abnormally, it may be necessary to restart the system to resolve the issue."
+ }
+]

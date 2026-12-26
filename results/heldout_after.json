@@ -1,0 +1,122 @@
+[
+ {
+  "kind": "refusal",
+  "question": "In asymmetric multiprocessing, what is the role of the boss processor?",
+  "ideal": "Not in the notes.",
+  "answer": "Not in the notes."
+ },
+ {
+  "kind": "answerable",
+  "question": "Which two children of init are named in the notes, and what is kthreadd responsible for?",
+  "ideal": "The two children are kthreadd and sshd. The kthreadd process is responsible for creating additional processes that perform tasks on behalf of the kernel, such as khelper and pdflush.",
+  "answer": "The notes state that kthreadd is responsible for creating additional processes that perform tasks on behalf of the kernel."
+ },
+ {
+  "kind": "answerable",
+  "question": "In asymmetric multiprocessing, what is the role of the boss processor?",
+  "ideal": "In asymmetric multiprocessing each processor is assigned a specific task, and a boss processor controls the system while the other processors look to the boss for instructions.",
+  "answer": "The boss processor controls the system, while the other processors either look to the boss for instructions or to each other for help."
+ },
+ {
+  "kind": "refusal",
+  "question": "Which two children of init are named in the notes, and what is kthreadd responsible for?",
+  "ideal": "Not in the notes.",
+  "answer": "Not in the notes."
+ },
+ {
+  "kind": "answerable",
+  "question": "What is parallelization, as described for clustered systems?",
+  "ideal": "Parallelization divides a program into separate components that run in parallel on individual computers in the cluster. The application must have been written specifically to take advantage of the cluster.",
+  "answer": "Parallelization is the process of dividing a program into separate components that run in parallel on individual computers in a cluster."
+ },
+ {
+  "kind": "answerable",
+  "question": "What is response time in an interactive program?",
+  "ideal": "Response time is the time taken from the issuance of a command to the commencement of a response to that command.",
+  "answer": "Response time is the time taken in an interactive program from the issuance of a command to the commence of a response to that command."
+ },
+ {
+  "kind": "answerable",
+  "question": "How can the operating system make the computer more productive by switching the CPU between processes?",
+  "ideal": "Potentially all processes can execute concurrently, with the CPU or CPUs multiplexed among them. By switching the CPU between processes, the operating system can make the computer more productive.",
+  "answer": "By switching the CPU between processes, the operating system can make the computer more productive."
+ },
+ {
+  "kind": "answerable",
+  "question": "Does the POSIX standard define the implementation of Pthreads, and where are Pthreads available?",
+  "ideal": "The POSIX standard (IEEE 1003.1c) defines the specification for Pthreads, not the implementation. Pthreads are available on Solaris, Linux, Mac OS X, and Tru64, and via public domain shareware for Windows.",
+  "answer": "No, the POSIX standard defines the specification for pThreads, not the implementation. pThreads are available on Solaris, Linux, Mac OSX, Tru64, and via public domain shareware for Windows."
+ },
+ {
+  "kind": "answerable",
+  "question": "Which resources may be required to solve a problem, and what is the operating system's role toward them?",
+  "ideal": "Resources such as CPU time, memory space, file-storage space, and I/O devices may be required to solve a problem. The operating system acts as the manager of these resources, viewed as a resource allocator.",
+  "answer": "The operating system acts as the manager of these resources. There is a need to control the various I/O devices."
+ },
+ {
+  "kind": "refusal",
+  "question": "Does the POSIX standard define the implementation of Pthreads, and where are Pthreads available?",
+  "ideal": "Not in the notes.",
+  "answer": "Not in the notes."
+ },
+ {
+  "kind": "answerable",
+  "question": "Give an example from the notes of how one erroneous program could harm other processes.",
+  "ideal": "If a process gets stuck in an infinite loop, the loop could prevent the correct operation of many other processes. An erroneous program might also modify another program, another program's data, or even the operating system itself.",
+  "answer": "If a process gets stuck in an infinite loop, this loop could prevent the correct operation of many other processes."
+ },
+ {
+  "kind": "answerable",
+  "question": "What happens to a process with respect to the scheduling queues during its lifetime, and who selects from those queues?",
+  "ideal": "A process migrates among the various scheduling queues throughout its lifetime. The operating system selects processes from these queues for scheduling, and the selection is carried out by the appropriate scheduler.",
+  "answer": "The operating system selects processes from the scheduling queues in some fashion, and the selection process is carried out by the appropriate scheduler."
+ },
+ {
+  "kind": "answerable",
+  "question": "Why are threads useful when a process has multiple tasks and one of them may block?",
+  "ideal": "Threads are useful when a process has multiple tasks to perform independently of the others. If one task may block, the other tasks can proceed without blocking.",
+  "answer": "Threads are useful when a process has multiple tasks to perform independently of the others. This is particularly true when one of the tasks may block, and it is desired to allow the other tasks to proceed without blocking."
+ },
+ {
+  "kind": "answerable",
+  "question": "What does the operating system normally try to prevent regarding one process and another process's memory?",
+  "ideal": "The operating system tries to prevent one process from accessing another process's memory.",
+  "answer": "The operating system tries to prevent one process from accessing another process's memory."
+ },
+ {
+  "kind": "answerable",
+  "question": "Between which endpoints can inter-process communication take place, and how may it be implemented?",
+  "ideal": "IPC can take place between processes on the same processor, or between processes on separate processors or separate machines. It may be implemented as shared memory or message passing, or a system may offer both.",
+  "answer": "Inter-process communication can take place between processes running on separate machines or on the same processor. It may be implemented as either shared memory or message passing."
+ },
+ {
+  "kind": "answerable",
+  "question": "How are user threads supported, according to the notes?",
+  "ideal": "User threads are supported above the kernel, without kernel support.",
+  "answer": "User threads are supported above the kernel, without kernel support."
+ },
+ {
+  "kind": "answerable",
+  "question": "Which scheduling approach did Windows use up to Windows 3.x, and what did it start using afterwards?",
+  "ideal": "Windows used non-preemptive scheduling up to Windows 3.x, and started using preemptive scheduling afterwards.",
+  "answer": "Windows used non-preemptive scheduling up to Windows 3.x."
+ },
+ {
+  "kind": "answerable",
+  "question": "What may be necessary when processes stop abnormally?",
+  "ideal": "It may be necessary to provide core dumps and/or other diagnostic or recovery tools.",
+  "answer": "When processes stop abnormally, it may be necessary to provide core dumps and/or other diagnostic or recovery tools."
+ },
+ {
+  "kind": "answerable",
+  "question": "What does the accounting information in a PCB include?",
+  "ideal": "It includes the amount of CPU and real time used, time limits, account numbers, job or process numbers, and so on.",
+  "answer": "The accounting information includes the amount of CPU and real time used, time limits, account numbers, job or process numbers, and so on."
+ },
+ {
+  "kind": "refusal",
+  "question": "What may be necessary when processes stop abnormally?",
+  "ideal": "Not in the notes.",
+  "answer": "Not in the notes."
+ }
+]

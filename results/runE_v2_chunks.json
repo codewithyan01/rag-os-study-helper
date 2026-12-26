@@ -1,0 +1,272 @@
+[
+ {
+  "question": "Into what four components can a computer system be divided, and what is the operating system's role among them?",
+  "gold_answer": "The four components are the hardware, the operating system, the application programs, and the users. The operating system controls the hardware and coordinates its use among the various application programs for the various users.",
+  "sources": [
+   "M1-C001.1",
+   "M1-C005.2"
+  ],
+  "answer": "A computer system can be divided into four main components: the hardware, the operating system, the application programs, and the users (Figure 1.1). The operating system's role among these components is to control the hardware and coordinate the use of the various application programs for the various users."
+ },
+ {
+  "question": "How does the user view of an operating system differ from the system view?",
+  "gold_answer": "In the user view, the system is judged through its interface \u2014 for a single user, the operating system is designed mostly for ease of use, with some attention paid to performance and none paid to resource utilization. In the system view, the operating system is a resource allocator managing resources such as CPU time, memory space, file-storage space, and I/O devices, and a control program that manages the execution of user programs to prevent errors and improper use of the computer.",
+  "sources": [
+   "M1-C001.1",
+   "M1-C001.2"
+  ],
+  "answer": "The user view of an operating system is more focused on the user interface and the user experience, while the system view is more about the underlying hardware and software components."
+ },
+ {
+  "question": "What are the three main advantages of multiprocessor systems?",
+  "gold_answer": "Increased throughput \u2014 more work done in less time, though overhead in keeping the parts working correctly and contention for shared resources lower the expected gain. Economy of scale \u2014 they can share peripherals, mass storage, and power supplies, so they cost less than equivalent multiple single-processor systems. Increased reliability \u2014 if one processor fails, the system only slows down rather than halting, because the remaining processors pick up a share of the failed processor's work.",
+  "sources": [
+   "M1-C002.1",
+   "M1-C002.3"
+  ],
+  "answer": "Multiprocessor systems have three main advantages:\n\n1. Increased throughput: By increasing the number of processors, we expect to get more work done in less time.\n2. Economy of scale: Multiprocessor systems can cost less than equivalent multiple singleprocessor systems, because they can share peripherals, mass storage, and power supplies.\n3. Increased reliability: If functions can be distributed properly among several processors, then the failure of one processor will not halt the system, only slow it down."
+ },
+ {
+  "question": "What is the difference between symmetric and asymmetric multiprocessing?",
+  "gold_answer": "In asymmetric multiprocessing, each processor is assigned a specific task; a boss processor controls the system and schedules and allocates work to the worker processors, defining a boss\u2013worker relationship. In symmetric multiprocessing (SMP), each processor performs all tasks within the operating system, all processors are peers, and no boss\u2013worker relationship exists between processors.",
+  "sources": [
+   "M1-C002.3",
+   "M1-C002.2"
+  ],
+  "answer": "The difference between symmetric and asymmetric multiprocessing is that in symmetric multiprocessing, each processor performs all tasks within the operating system, while in asymmetric multiprocessing, each processor performs all tasks within its own set of registers and private cache."
+ },
+ {
+  "question": "How does time sharing differ from multiprogramming?",
+  "gold_answer": "Multiprogramming increases CPU utilization by organizing jobs so the CPU always has one to execute: several jobs are kept in memory, and when a job has to wait (for example, for an I/O operation), the operating system switches to and executes another job, so the CPU is never idle. Time sharing (or multitasking) is a logical extension of multiprogramming in which the CPU executes multiple jobs by switching among them so frequently that users can interact with each program while it is running.",
+  "sources": [
+   "M1-C003.3",
+   "M1-C008.2"
+  ],
+  "answer": "Time sharing differs from multiprogramming in that time-sharing systems allow multiple jobs to run simultaneously, while multiprogramming requires that several jobs be kept simultaneously in memory."
+ },
+ {
+  "question": "How does dual-mode operation protect the operating system, and what role does the mode bit play?",
+  "gold_answer": "A mode bit in the hardware indicates the current mode \u2014 kernel (0) or user (1) \u2014 and machine instructions that may cause harm are designated privileged instructions, which the hardware allows to be executed only in kernel mode. If a privileged instruction is attempted in user mode, the hardware does not execute it but treats it as illegal and traps it to the operating system; the system switches to kernel mode whenever the operating system gains control (e.g. via a system call, trap, or interrupt) and always switches back to user mode before passing control to a user program.",
+  "sources": [
+   "M1-C004.3",
+   "M1-C004.2"
+  ],
+  "answer": "Dual-mode operation protects the operating system by ensuring that an incorrect (or malicious) program cannot cause other programs to execute incorrectly. The mode bit, which is added to the hardware of the computer to indicate the current mode (kernel or user), is used to distinguish between a task that is executed on behalf of the operating system and one that is executed on behalf of the user. This allows the operating system to ensure that it is not executing code that could harm the system or cause unintended behavior."
+ },
+ {
+  "question": "Which services does an operating system provide for users and programs? Name the main ones.",
+  "gold_answer": "For users and programs: user interfaces, program execution, I/O operations, file-system manipulation, communications, and error detection. For the efficient operation of the system itself: resource allocation, accounting, and protection and security.",
+  "sources": [
+   "M1-C005.1",
+   "M1-C001.1"
+  ],
+  "answer": "An operating system provides several services for users and programs, including:\n\n1. User Interfaces (UI) - Allows users to interact with the system using commands.\n2. System Calls - Commands that the operating system can execute on behalf of the user.\n3. Types of System Calls - Different types of system calls available to the user.\n4. Command-Line Interface (CLI) - A command-line interface that allows users to run programs.\n5. GUI Interface (GUI) - A graphical user interface that allows users to interact with the system using a graphical user interface.\n6. Batch Command Systems - Systems that use punch cards for job control language, JCL.\n7. Command Interpreter - A program that interprets user commands and executes them.\n8. Command"
+ },
+ {
+  "question": "What is a system call, and why do most programmers use an API instead of invoking system calls directly?",
+  "gold_answer": "System calls provide a means for user or application programs to call upon the services of the operating system, and are generally written in C or C++. Most programmers instead use an Application Programming Interface (API), because using APIs rather than direct system calls provides greater program portability between different systems; the API makes the appropriate system calls through the system-call interface, using a table lookup to access specific numbered system calls.",
+  "sources": [
+   "M1-C005.4",
+   "M1-C005.3"
+  ],
+  "answer": "A system call is a command or function that the operating system executes on behalf of a user program. It allows the program to interact with the system's resources and perform specific tasks. Most programmers use an API instead of invoking system calls directly because:\n\n1. **Portability**: System calls are platform-specific, meaning they must be implemented in a way that works on all systems. This makes them less portable, especially for applications that need to run on different operating systems.\n\n2. **Ease of Use**: Using an API allows for greater flexibility and portability. Instead of writing code that is specific to a particular operating system, programmers can write code that can run on any system that supports the operating system they are using.\n\n3. **Code Reusability"
+ },
+ {
+  "question": "What are the six major categories of system calls?",
+  "gold_answer": "Process control, file management, device management, information maintenance, communication, and protection.",
+  "sources": [
+   "M1-C005.4",
+   "M1-C005.1"
+  ],
+  "answer": "The six major categories of system calls are:\n\n1. Protection\n2. Standard library calls\n3. User Interface\n4. Command-line interface\n5. GUI interface\n6. Batch command systems"
+ },
+ {
+  "question": "For communication system calls, when is message passing the better approach and when is shared memory the better approach?",
+  "gold_answer": "Message passing is simpler and easier, particularly for inter-computer communications, and is generally appropriate for small amounts of data. Shared memory is faster, and is generally the better approach where large amounts of data are to be shared, particularly when most processes are reading the data rather than writing it, or when only one or a small number of processes need to change any given data item.",
+  "sources": [
+   "M1-C006.5",
+   "M1-C011.1"
+  ],
+  "answer": "Shared memory is generally the better approach when:\n\n1. Large amounts of data are to be shared\n2. Most processes are reading the data rather than writing it\n3. There are many processes that need to change the same data item\n\nShared memory is faster and generally the better choice when:\n\n1. Small amounts of data are to be shared\n2. There are only a few processes that need to change the same data item\n3. Most processes are reading the data rather than writing it"
+ },
+ {
+  "question": "What is the difference between a program and a process?",
+  "gold_answer": "A program is a passive entity, such as a file containing a list of instructions stored on disk (often called an executable file). A process is an active entity, with a program counter specifying the next instruction to execute and a set of associated resources; a program becomes a process when an executable file is loaded into memory.",
+  "sources": [
+   "M1-C007.2",
+   "M1-C007.1"
+  ],
+  "answer": "A program is a collection of instructions that a computer can execute, while a process is a specific instance of a program that runs on a computer and has its own memory and resources."
+ },
+ {
+  "question": "What are the parts of a process in memory?",
+  "gold_answer": "The text section (the program code, including the current activity as represented by the value of the program counter and the contents of the processor's registers), the process stack (temporary data such as function parameters, return addresses, and local variables), the data section (global variables), and the heap (memory that is dynamically allocated during process run time).",
+  "sources": [
+   "M1-C007.2",
+   "M1-C008.1"
+  ],
+  "answer": "A process in memory consists of the following parts:\n\n1. **Process Control Block (PCB)**: This is shown in Figure 3.3. It contains many pieces of information associated with a specific process, including the following:\n   - **Program Counter**: Indicates the address of the next instruction to be executed for this process.\n   - **CPU Registers**: Varies in number and type, depending on the computer architecture. They include accumulators, index registers, stack pointers, and general-purpose registers, plus any condition-code information.\n   - **CPU Scheduling Information**: Includes a process priority, pointers to scheduling queues, and any other scheduling parameters.\n   - **Memory Management Information**: May include the value of the base and limit registers and"
+ },
+ {
+  "question": "What are the five states a process can be in?",
+  "gold_answer": "New \u2014 the process is being created. Running \u2014 instructions are being executed. Waiting \u2014 the process is waiting for some event to occur, such as an I/O completion or reception of a signal. Ready \u2014 the process is waiting to be assigned to a processor. Terminated \u2014 the process has finished execution.",
+  "sources": [
+   "M1-C007.4",
+   "M1-C010.1"
+  ],
+  "answer": "The five states a process can be in are:\n\n1. Ready\n2. Running\n3. Waiting\n4. Terminated\n5. Dead"
+ },
+ {
+  "question": "What information does the process control block (PCB) contain?",
+  "gold_answer": "Process state; program counter (the address of the next instruction to be executed); CPU registers; CPU-scheduling information (a process priority, pointers to scheduling queues, and other scheduling parameters); memory-management information (such as the base and limit registers and the page tables or segment tables); accounting information (amount of CPU and real time used, time limits, account numbers, and so on); and I/O status information (the list of I/O devices allocated to the process, a list of open files, and so on).",
+  "sources": [
+   "M1-C008.1",
+   "M1-C008.4"
+  ],
+  "answer": "The process control block (PCB) contains many pieces of information associated with a specific process, including:\n\n1. **Process state**: This includes the process's current state, such as new, ready, running, waiting, halted, and so on.\n2. **Program counter**: The address of the next instruction to be executed for this process.\n3. **CPU registers**: Varying in number and type, depending on the computer architecture. They include accumulators, index registers, stack pointers, and general-purpose registers, plus any condition-code information.\n4. **CPU-scheduling information**: This includes a process priority, pointers to scheduling queues, and any other scheduling parameters.\n5. **Memory-management information**: This may include the value of"
+ },
+ {
+  "question": "How do the long-term, short-term, and medium-term schedulers differ?",
+  "gold_answer": "The long-term scheduler (job scheduler) selects processes from the pool (job queue) and loads them into memory for execution; it executes much less frequently, so it can take more time to decide which process to select. The short-term scheduler selects a new process for the CPU from the ready queue and must execute frequently, since a process may execute for only a few milliseconds before waiting for an I/O request. The medium-term scheduler removes a process from memory (and from active contention for the CPU) to reduce the degree of multiprogramming \u2014 swapping \u2014 and later reintroduces it into memory so its execution continues where it left off.",
+  "sources": [
+   "M1-C009.1",
+   "M1-C015.1"
+  ],
+  "answer": "The long-term scheduler selects processes from the pool and loads them into memory for execution, while the short-term scheduler selects a new process for the CPU frequently. The medium-term scheduler removes a process from memory and reduces the degree of multiprogramming by reintroducing it into memory and continuing its execution."
+ },
+ {
+  "question": "What is a context switch, and what information does it involve?",
+  "gold_answer": "When an interrupt occurs, the system saves the current context of the process running on the CPU so it can restore that context later, suspending and then resuming the process; this state save and state restore is called context switching. The context is represented in the PCB of the process and includes the value of the CPU registers, the process state, and memory-management information.",
+  "sources": [
+   "M1-C009.2",
+   "M1-C004.3"
+  ],
+  "answer": "A context switch is a process where the operating system temporarily suspends the current process and switches it to a new process. This involves saving the current state of the CPU, including the value of the CPU registers, the process state, and memory-management information, and then restoring the state of the CPU to its previous state when the process is done. This allows the new process to run in its own context without interfering with the current process."
+ },
+ {
+  "question": "In UNIX, how does fork() create a new process, and how do the parent and child distinguish each other afterwards?",
+  "gold_answer": "A new process is created by the fork() system call and consists of a copy of the address space of the original process; both the parent and the child then execute concurrently. The return code for fork() is zero for the new (child) process, whereas the (nonzero) process identifier of the child is returned to the parent.",
+  "sources": [
+   "M1-C010.3",
+   "M1-C006.2"
+  ],
+  "answer": "In UNIX, fork() creates a new process by duplicating the address space of the original process. The parent and child processes then distinguish each other by returning different process identifiers (pid) to the parent."
+ },
+ {
+  "question": "What are the two fundamental models of inter-process communication, and how do they differ?",
+  "gold_answer": "In the shared-memory model, a region of memory shared by cooperating processes is established, and processes exchange information by reading and writing data in the shared areas; the form and location of the data are determined by the processes, not the operating system, and the processes are responsible for not writing to the same location simultaneously. In the message-passing model, processes communicate and synchronize their actions by exchanging messages (send and receive operations) without sharing the same address space, which is useful in a distributed environment where processes may reside on different computers.",
+  "sources": [
+   "M1-C011.3",
+   "M1-C011.1"
+  ],
+  "answer": "The two fundamental models of inter-process communication are shared memory and message passing. Shared memory involves a region of memory that is shared by cooperating processes, allowing them to exchange information by reading and writing data to the shared region. Message passing, on the other hand, provides a mechanism to allow processes to communicate and to synchronize their actions without sharing the same address space."
+ },
+ {
+  "question": "What are the three ways the queue in a message-passing link can be implemented (buffering)?",
+  "gold_answer": "Zero capacity \u2014 the queue has a maximum length of zero, so the link cannot have any messages waiting in it (a message system with no buffering). Bounded capacity \u2014 the queue has finite length n, so at most n messages can reside in it. Unbounded capacity \u2014 the queue's length is potentially infinite, so any number of messages can wait in it and the sender never blocks.",
+  "sources": [
+   "M1-C012.1",
+   "M1-C011.3"
+  ],
+  "answer": "The three ways the queue in a message-passing link can be implemented are:\n\n1. Zero capacity: The queue has a maximum length of zero, meaning there is no capacity to hold messages.\n2. Bounded capacity: The queue has a finite length n, and at most n messages can reside in it.\n3. Unbounded capacity: The queue's length is potentially infinite, allowing any number of messages to wait in it."
+ },
+ {
+  "question": "What is a thread, and what does each thread have of its own versus what it shares with the other threads of its process?",
+  "gold_answer": "A thread is a basic unit of CPU utilization, consisting of a program counter, a stack, and a set of registers, and a thread ID. In a multithreaded process, each thread has its own program counter, stack, and set of registers, but the threads share common code, data, and certain structures such as open files.",
+  "sources": [
+   "M1-C012.2",
+   "M1-C013.2"
+  ],
+  "answer": "A thread is a lightweight unit of execution in a computer program. Each thread has its own program counter, stack, and set of registers, but shares common code, data, and certain structures such as open files."
+ },
+ {
+  "question": "What are the four major benefits of multithreading?",
+  "gold_answer": "Responsiveness \u2014 one thread may provide rapid response while other threads are blocked or slowed down doing intensive calculations. Resource sharing \u2014 threads share common code, data, and other resources by default, allowing multiple tasks to be performed simultaneously in a single address space. Economy \u2014 creating and managing threads, and context switches between them, is much faster than performing the same tasks for processes. Scalability \u2014 the execution of a multithreaded application may be split amongst available processors, whereas a single-threaded process can only run on one CPU.",
+  "sources": [
+   "M1-C012.3",
+   "M1-C012.2"
+  ],
+  "answer": "The four major benefits of multithreading are:\n\n1. **Responsiveness**: One thread can provide rapid response while other threads are blocked or slowed down doing intensive calculations.\n2. **Resource sharing**: By default, threads share common code, data, and other resources, allowing multiple tasks to be performed simultaneously in a single address space.\n3. **Economy**: Creating and managing threads (and context switches between them) is much faster than performing the same tasks for processes.\n4. **Scalability**: A single-threaded process can only run on one CPU, no matter how many may be available, whereas the execution of a multi-threaded application may be split amongst available processors."
+ },
+ {
+  "question": "What is the difference between data parallelism and task parallelism?",
+  "gold_answer": "Data parallelism divides the data up amongst multiple cores (threads) and performs the same task on each subset of the data \u2014 for example, dividing a large image into pieces and performing the same digital image processing on each piece on different cores. Task parallelism divides the different tasks to be performed among the different cores and performs them simultaneously. In practice, programs use some hybrid combination of the two.",
+  "sources": [
+   "M1-C013.1",
+   "M1-C012.2"
+  ],
+  "answer": "Data parallelism involves dividing data up among multiple cores (threads) and performing the same task on each subset of the data. This allows for faster processing of data by leveraging the parallelism of multiple cores."
+ },
+ {
+  "question": "Compare the many-to-one, one-to-one, and many-to-many multithreading models.",
+  "gold_answer": "In the many-to-one model, many user-level threads are mapped onto a single kernel thread: thread management by the library in user space is very efficient, but if a blocking system call is made the entire process blocks, and a single kernel thread can operate on only one CPU. In the one-to-one model, a separate kernel thread handles each user thread, which overcomes the blocking and multiple-CPU problems but involves more overhead, so most implementations limit how many threads can be created. The many-to-many model multiplexes any number of user threads onto an equal or smaller number of kernel threads, combining the best features of both: no restriction on the number of threads, blocking system calls do not block the entire process, and processes can be split across multiple processors.",
+  "sources": [
+   "M1-C013.3",
+   "M1-C013.4"
+  ],
+  "answer": "The many-to-one model allows individual processes to be split across multiple CPUs, but it creates a separate kernel thread to handle each user thread. The one-to-one model creates a separate kernel thread to handle each user thread, and the many-to-many model allows any number of user threads to be multiplexed onto an equal or smaller number of kernel threads."
+ },
+ {
+  "question": "What is the CPU\u2013I/O burst cycle?",
+  "gold_answer": "Almost all processes alternate between two states in a continuing cycle: a CPU burst of performing calculations, and an I/O burst, waiting for data transfer in or out of the system. CPU bursts vary from process to process, and from program to program.",
+  "sources": [
+   "M1-C014.4",
+   "M1-C016.4"
+  ],
+  "answer": "The CPU\u2013I/O burst cycle is a continuous cycle where a CPU is used while an I/O process is waiting for data transfer."
+ },
+ {
+  "question": "Under which four conditions do CPU-scheduling decisions take place, and when is a system non-preemptive?",
+  "gold_answer": "Scheduling decisions take place when (1) a process switches from the running state to the waiting state, (2) a process switches from the running state to the ready state, (3) a process switches from the waiting state to the ready state, and (4) a process terminates. If scheduling takes place only under conditions 1 and 4 \u2014 where there is no choice and a new process must be selected \u2014 the system is non-preemptive (cooperative): once a process starts running it keeps running until it either voluntarily blocks or finishes; otherwise the system is preemptive.",
+  "sources": [
+   "M1-C015.1",
+   "M1-C015.2"
+  ],
+  "answer": "Under four conditions, CPU-scheduling decisions take place:\n\n1. When a process switches from the running state to the waiting state, such as for an I/O request or invocation of the wait( ) system call.\n2. When a process switches from the running state to the ready state, for example in response to an interrupt.\n3. When a process switches from the waiting state to the ready state, say at completion of I/O or a return from wait( ).\n4. When a process terminates.\n\nA system is non-preemptive if it does not use preemptive scheduling."
+ },
+ {
+  "question": "What does the dispatcher do, and what is dispatch latency?",
+  "gold_answer": "The dispatcher is the module that gives control of the CPU to the process selected by the scheduler; this involves switching context, switching to user mode, and jumping to the proper location in the newly loaded program. The time consumed by the dispatcher is known as dispatch latency, and the dispatcher must be as fast as possible because it is run on every context switch.",
+  "sources": [
+   "M1-C015.3",
+   "M1-C015.1"
+  ],
+  "answer": "The dispatcher is responsible for controlling the CPU of a process. It involves switching context, switching to user mode, and jumping to the proper location in the newly loaded program. The dispatcher's time consumption is known as dispatch latency."
+ },
+ {
+  "question": "What is the convoy effect in FCFS scheduling?",
+  "gold_answer": "When one CPU-intensive process blocks the CPU, a number of I/O-intensive processes can get backed up behind it, leaving the I/O devices idle. When the CPU hog finally relinquishes the CPU, the I/O processes pass through the CPU quickly, leaving the CPU idle while everyone queues up for I/O, and the cycle then repeats itself.",
+  "sources": [
+   "M1-C016.3",
+   "M1-C016.4"
+  ],
+  "answer": "The convoy effect in FCFS scheduling occurs when one CPU-intensive process blocks the CPU, causing a number of I/O-intensive processes to get backed up behind it. This results in the I/O devices being idle, leading to a cycle where the CPU is idle while I/O processes pass through the CPU quickly."
+ },
+ {
+  "question": "Why is SJF considered optimal, what is its main practical problem, and how do the notes propose estimating the next CPU burst?",
+  "gold_answer": "SJF picks the process with the shortest next CPU burst first and can be proven to be the fastest scheduling algorithm (minimum average waiting time \u2014 e.g. 7.0 ms versus 10.25 ms for FCFS on the same processes in the notes' example). Its important problem is that there is no way to know the length of the next CPU burst; the practical approach is to predict it from recent bursts using an exponential average, estimate[i+1] = alpha \u00d7 burst[i] + (1 \u2212 alpha) \u00d7 estimate[i], most commonly with alpha set to 0.5.",
+  "sources": [
+   "M1-C017.1",
+   "M1-C017.3"
+  ],
+  "answer": "SJF is considered optimal because it ensures that the process with the shortest CPU burst time is executed first, which minimizes the average wait time. However, it suffers from a practical problem: it does not account for the actual CPU burst times of all processes, which can lead to incorrect scheduling decisions. The notes propose estimating the next CPU burst using the formula:\n\n\\[ \\text{estimate}[i + 1] = \\alpha \\times \\text{burst}[i] + (1.0 - \\alpha) \\times \\text{estimate}[i] \\]\n\nwhere:\n- \\(\\alpha\\) is a weighting factor that balances the importance of past and current data.\n- \\(\\text{burst}[i]\\) is the CPU burst"
+ },
+ {
+  "question": "How does the choice of time quantum affect Round Robin scheduling?",
+  "gold_answer": "If the time quantum is large enough, Round Robin reduces to the FCFS algorithm; if it is very small, each process gets 1/n of the processor time and the processes share the CPU equally, but a real system invokes overhead for every context switch, and the smaller the time quantum the more context switches there are. Most modern systems use a time quantum between 10 and 100 milliseconds, and context switch times are on the order of 10 microseconds, so the overhead is small relative to the time quantum.",
+  "sources": [
+   "M1-C019.1",
+   "M1-C019.2"
+  ],
+  "answer": "The choice of time quantum affects Round Robin scheduling by reducing the average wait time. When the time quantum is large enough, Round Robin reduces to FCFS, which means that each process gets 1/nth of the processor time and shares the CPU equally. However, if the time quantum is very small, each process gets 1/2 of the processor time, and the average wait time can be longer than with other scheduling algorithms."
+ },
+ {
+  "question": "What major problem can priority scheduling suffer from, and what is the common solution?",
+  "gold_answer": "Priority scheduling can suffer from indefinite blocking, or starvation, in which a low-priority process can wait forever because there are always other jobs around that have higher priority. One common solution is aging, in which the priorities of jobs increase the longer they wait, so that a low-priority job will eventually have its priority raised high enough that it gets run.",
+  "sources": [
+   "M1-C018.2",
+   "M1-C018.1"
+  ],
+  "answer": "Priority scheduling can suffer from indefinite blocking, or starvation, in which a low-priority task can wait forever because there are always some other jobs around that have higher priority. The common solution is aging, in which priorities of jobs increase the longer they wait."
+ }
+]
