@@ -4,8 +4,8 @@ Retrieval: top-2 of 72 chunks (~180 words, section-headed).
 Generation: Qwen2.5-0.5B-Instruct + LoRA adapter (refusal-trained),
 greedy, no repetition guard. Answers print with source chunk ids.
 Requires data/chunks_v2.json, data/chunk_embeddings_v2.npy
-(build with rechunk.py + evaluate_v2.py) and a local lora-adapter/
-folder (train with train_lora.py; weights are not in the repo).
+(build with src/rechunk.py + src/evaluate_v2.py) and a local lora-adapter/
+folder (train with src/train_lora.py; weights are not in the repo).
 Type 'quit' or an empty line to exit.
 """
 import json, torch, numpy as np

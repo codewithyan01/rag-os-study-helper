@@ -1,6 +1,6 @@
 # RAG-based OS Study Helper
 
-A retrieval-augmented generation (RAG) system built over 61 pages of Operating Systems Module 1 notes. The notes are split into 20 passages; a question is matched against the passages by embedding similarity, and the top passages are handed to a small language model, which answers from them. The project includes a full evaluation harness — 30 questions with known source passages — and a controlled series of generator experiments. Its findings are diagnostic and measured one variable at a time: swapping the generator (distilgpt2 → Qwen2.5-0.5B-Instruct) raised grounded answers 3/30 → 17/30; a later review found silent truncation in both the embedding and prompt stages, and re-chunking raised retrieval Hit@1 19/30 → 30/30 and grounded answers to 26/30; LoRA fine-tuning then taught refusal behaviour (held-out 0/4 → 4/4). Full v2/LoRA report: `LORA_RAG_V2_REPORT.md`.
+A retrieval-augmented generation (RAG) system built over 61 pages of Operating Systems Module 1 notes. The notes are split into 20 passages; a question is matched against the passages by embedding similarity, and the top passages are handed to a small language model, which answers from them. The project includes a full evaluation harness — 30 questions with known source passages — and a controlled series of generator experiments. Its findings are diagnostic and measured one variable at a time: swapping the generator (distilgpt2 → Qwen2.5-0.5B-Instruct) raised grounded answers 3/30 → 17/30; a later review found silent truncation in both the embedding and prompt stages, and re-chunking raised retrieval Hit@1 19/30 → 30/30 and grounded answers to 26/30; LoRA fine-tuning then taught refusal behaviour (held-out 0/4 → 4/4). Full v2/LoRA report: `docs/LORA_RAG_V2_REPORT.md`.
 
 ## Architecture
 
@@ -11,25 +11,35 @@ Operating Systems Module 1 notes (61 pages)
 data/module1_chunks.json      20 passages: chunk_id, section, text
         |
         v
-embed_passages.py             all-MiniLM-L6-v2, normalised embeddings
+src/embed_passages.py             all-MiniLM-L6-v2, normalised embeddings
         |                     -> data/passage_embeddings.npy  (20 x 384)
         |
         +----------------------+----------------------+
         v                      v                      v
-retrieve.py             evaluate.py            study_helper.py
+src/retrieve.py             src/evaluate.py            src/study_helper.py
 one question ->         all 30 questions ->      interactive Q&A:
 top-5 passages          Hit@1 / Hit@5            top-2 passages ->
                                                  Qwen2.5-0.5B-Instruct
                                                  -> answer + sources
 
-Evaluation harnesses:  gen_eval.py        distilgpt2, 30 questions x (RAG | baseline)
-                       gen_eval_qwen.py   Qwen swap (Run C) and Qwen + guard (Run D, --guard)
-                       abstention_test.py behaviour when retrieval misses
+Evaluation harnesses:  src/gen_eval.py        distilgpt2, 30 questions x (RAG | baseline)
+                       src/gen_eval_qwen.py   Qwen swap (Run C) and Qwen + guard (Run D, --guard)
+                       src/abstention_test.py behaviour when retrieval misses
 ```
 
-- **Embed** — `embed_passages.py` encodes each passage once with `all-MiniLM-L6-v2` (normalised 384-dimensional vectors) and saves the table to disk.
+- **Embed** — `src/embed_passages.py` encodes each passage once with `all-MiniLM-L6-v2` (normalised 384-dimensional vectors) and saves the table to disk.
 - **Retrieve** — a question is encoded with the same model; scores are the dot products against the passage table (cosine similarity, since both sides are normalised); the highest-scoring passages are selected.
 - **Generate** — the selected passages and the question are given to the generator. The original build used distilgpt2 with a stitched plain-text prompt; the working tool uses Qwen2.5-0.5B-Instruct with chat-template prompts.
+
+## Repository structure
+
+```
+study_helper_v2.py   the current tool (v2 chunks + LoRA adapter), run from repo root
+src/                 pipeline and experiment scripts (run as python src/<script>.py)
+data/                passages, chunks, embeddings, evaluation set, LoRA dataset
+results/             graded run outputs (Runs A-G, held-out before/after)
+docs/                experiment report (LORA_RAG_V2_REPORT.md)
+```
 
 ## How to run
 
@@ -40,21 +50,22 @@ python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 
-python embed_passages.py         # once: builds data/passage_embeddings.npy
+python src/embed_passages.py         # once: builds data/passage_embeddings.npy
                                  # (a prebuilt copy is already in data/)
 
-python study_helper.py           # interactive Q&A over the notes
-python retrieve.py               # single-question retrieval demo (top 5)
-python evaluate.py               # retrieval evaluation: Hit@1 / Hit@5
+python study_helper_v2.py       # interactive Q&A, v2 chunks + LoRA adapter (needs lora-adapter/)
+python src/study_helper.py      # interactive Q&A over the notes (v1 build)
+python src/retrieve.py               # single-question retrieval demo (top 5)
+python src/evaluate.py               # retrieval evaluation: Hit@1 / Hit@5
 
-python gen_eval.py               # generation evaluation, distilgpt2 (Run A; Run B = this script
+python src/gen_eval.py               # generation evaluation, distilgpt2 (Run A; Run B = this script
                                  # + the two guard lines documented in results/RESULTS.md)
-python gen_eval_qwen.py          # generation evaluation, Qwen swap (Run C)
-python gen_eval_qwen.py --guard  # Qwen + repetition guard (Run D)
-python abstention_test.py        # abstention-clause test on the retrieval misses
+python src/gen_eval_qwen.py          # generation evaluation, Qwen swap (Run C)
+python src/gen_eval_qwen.py --guard  # Qwen + repetition guard (Run D)
+python src/abstention_test.py        # abstention-clause test on the retrieval misses
 ```
 
-`study_helper.py` is the working tool: type a question, and it prints the answer together with the source passage ids and retrieval scores it used. `quit` or an empty line exits.
+`src/study_helper.py` is the working tool: type a question, and it prints the answer together with the source passage ids and retrieval scores it used. `quit` or an empty line exits.
 
 ## Evaluation — retrieval
 
@@ -89,7 +100,7 @@ The abstention test (working-build settings) added a system-message clause — a
 - **The abstention clause is a second honest negative result.** At 0.5B scale the instruction was ignored where it mattered; it neither produced abstentions on misses nor caused over-refusal on answerable questions.
 - **The 60-token experiment cap hid part of Qwen's gain.** 47 of Run C's 60 answers were truncated mid-sentence; several partly-grounded grades were answers cut off on their way to full. The cap was held fixed for comparability; the working tool uses 150 tokens and its answers stop naturally.
 
-## The working tool — `study_helper.py`
+## The working tool — `src/study_helper.py`
 
 An interactive question-answering loop over the Module 1 notes, built on the Run C configuration: unchanged retrieval (top-2 passages, each truncated to 1,500 characters), Qwen2.5-0.5B-Instruct with chat-template prompts, greedy decoding with all generation values pinned explicitly (including `repetition_penalty=1.0`, cancelling the model's shipped 1.1 default), no repetition guard, and a 150-token answer budget. Every answer is printed with the ids and scores of the passages it was generated from.
 
@@ -102,11 +113,11 @@ Two named limits:
 
 A code review found two silent truncations in v1: passages were cut to 1,500 characters in the generator prompt (19/20 passages exceed that; answers past the cut were never shown), and all-MiniLM-L6-v2's 256-token limit silently ignored passage tails during embedding. Retrieval had also been reported as Hit@5 (25/30) while generation used top-2 (Hit@2 21/30).
 
-**Re-chunking** (`rechunk.py`): 20 passages → 72 chunks of ~180 words with section headings and parent IDs. Retrieval (`evaluate_v2.py`, parent-level scoring): Hit@1 19→30/30, Hit@2 21→30/30, Hit@5 25→30/30. Generation with plain Qwen, top-2 full chunks, no truncation (`gen_eval_v2.py`, Run E): 26/30 grounded (13 fully / 13 partly / 4 failed), up from Run C's 17/30.
+**Re-chunking** (`src/rechunk.py`): 20 passages → 72 chunks of ~180 words with section headings and parent IDs. Retrieval (`src/evaluate_v2.py`, parent-level scoring): Hit@1 19→30/30, Hit@2 21→30/30, Hit@5 25→30/30. Generation with plain Qwen, top-2 full chunks, no truncation (`src/gen_eval_v2.py`, Run E): 26/30 grounded (13 fully / 13 partly / 4 failed), up from Run C's 17/30.
 
-**LoRA adapter** (`train_lora.py`): r=8, α=16, q/v projections, 540,672 trainable parameters (0.11% of the model), trained on 80 examples (64 answerable + 16 refusal) with 20 held out; the 30 evaluation questions were excluded from training. Held-out correct refusal rose 0/4 → 4/4; fully grounded held-out answers 7/16 → 11/16 with zero wrong. Adapter weights are not committed (binary); `train_lora.py` + `data/train.jsonl` reproduce them.
+**LoRA adapter** (`src/train_lora.py`): r=8, α=16, q/v projections, 540,672 trainable parameters (0.11% of the model), trained on 80 examples (64 answerable + 16 refusal) with 20 held out; the 30 evaluation questions were excluded from training. Held-out correct refusal rose 0/4 → 4/4; fully grounded held-out answers 7/16 → 11/16 with zero wrong. Adapter weights are not committed (binary); `src/train_lora.py` + `data/train.jsonl` reproduce them.
 
-**2×2 on the 30 evaluation questions:** plain+v1 17/30, adapter+v1 17/30 with hallucinations converted to refusals (Run F), plain+v2 26/30 (Run E), adapter+v2 25/30 with zero refusals and the cleanest answers (Run G). Chunking fixed groundedness; LoRA fixed refusal behaviour. Details, caveats and limitations: `LORA_RAG_V2_REPORT.md`.
+**2×2 on the 30 evaluation questions:** plain+v1 17/30, adapter+v1 17/30 with hallucinations converted to refusals (Run F), plain+v2 26/30 (Run E), adapter+v2 25/30 with zero refusals and the cleanest answers (Run G). Chunking fixed groundedness; LoRA fixed refusal behaviour. Details, caveats and limitations: `docs/LORA_RAG_V2_REPORT.md`.
 
 ## Tech stack
 
